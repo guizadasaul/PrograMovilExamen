@@ -12,28 +12,37 @@ import kotlinx.coroutines.flow.callbackFlow
 
 class RealTimeRemoteDataSource {
 
-    suspend fun getDollarUpdates(): Flow<DollarModel> = callbackFlow {
-        val callback = object : ValueEventListener {
-            override fun onCancelled(p0: DatabaseError) {
-                TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-                close(p0.toException())
+    fun getDollarUpdates(): Flow<DollarModel> = callbackFlow {
+        val ref = Firebase.database.getReference("dollar")
+        val listener = object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                // Intenta mapear por claves nuevas
+                val officialBuy   = snapshot.child("official_buy").getValue(Double::class.java)
+                    ?: snapshot.child("officialBuy").getValue(Double::class.java)
+                val officialSell  = snapshot.child("official_sell").getValue(Double::class.java)
+                    ?: snapshot.child("officialSell").getValue(Double::class.java)
+                val parallelBuy   = snapshot.child("parallel_buy").getValue(Double::class.java)
+                    ?: snapshot.child("parallelBuy").getValue(Double::class.java)
+                val parallelSell  = snapshot.child("parallel_sell").getValue(Double::class.java)
+                    ?: snapshot.child("parallelSell").getValue(Double::class.java)
+                val timestamp     = snapshot.child("timestamp").getValue(Long::class.java)
+                    ?: System.currentTimeMillis()
+
+                trySend(
+                    DollarModel(
+                        officialBuy = officialBuy,
+                        officialSell = officialSell,
+                        parallelBuy = parallelBuy,
+                        parallelSell = parallelSell,
+                        timestamp = timestamp
+                    )
+                )
             }
-            override fun onDataChange(p0: DataSnapshot) {
-//                val value = p0.getValue(String::class.java)
-                val value = p0.getValue(DollarModel::class.java)
-                if (value != null) {
-                    trySend(value)
-                }
+            override fun onCancelled(error: DatabaseError) {
+                close(error.toException())
             }
         }
-
-//         Write a message to the database
-        val database = Firebase.database
-        val myRef = database.getReference("dollar")
-        myRef.addValueEventListener(callback)
-
-        awaitClose {
-            myRef.removeEventListener(callback)
-        }
+        ref.addValueEventListener(listener)
+        awaitClose { ref.removeEventListener(listener) }
     }
 }

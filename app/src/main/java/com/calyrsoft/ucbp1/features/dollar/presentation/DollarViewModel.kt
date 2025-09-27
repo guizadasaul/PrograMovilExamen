@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import android.util.Log
 import com.google.firebase.messaging.FirebaseMessaging
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.onStart
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.coroutines.suspendCoroutine
@@ -33,10 +35,11 @@ class DollarViewModel(
     val uiState: StateFlow<DollarUIState> = _uiState.asStateFlow()
 
     fun getDollar() {
-        viewModelScope.launch(Dispatchers.IO) {
-                    getToken()
-                    fetchDollarUseCase.invoke().collect {
-                        data -> _uiState.value = DollarUIState.Success(data) }
+        viewModelScope.launch {
+            fetchDollarUseCase()
+                .onStart { _uiState.value = DollarUIState.Loading }
+                .catch { _uiState.value = DollarUIState.Error(it.message ?: "Error obteniendo dólar") }
+                .collect { data -> _uiState.value = DollarUIState.Success(data) }
         }
     }
 

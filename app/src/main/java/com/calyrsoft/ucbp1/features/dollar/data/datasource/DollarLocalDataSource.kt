@@ -5,26 +5,9 @@ import com.calyrsoft.ucbp1.features.dollar.data.mapper.toEntity
 import com.calyrsoft.ucbp1.features.dollar.data.mapper.toModel
 import com.calyrsoft.ucbp1.features.dollar.domain.model.DollarModel
 
-class DollarLocalDataSource(
-    val dao: IDollarDao
-) {
-
-    suspend fun getList(): List<DollarModel> {
-        return dao.getList().map {
-            it.toModel()
-        }
-
-    }
-    suspend fun deleteAll() {
-        dao.deleteAll()
-    }
-    suspend fun inserTDollars(list: List<DollarModel>) {
-        val dollarEntity = list.map { it.toEntity() }
-        dao.insertDollars(dollarEntity)
-    }
-
-    suspend fun insert(dollar: DollarModel) {
-        dao.insert(dollar.toEntity())
-    }
-
+class DollarLocalDataSource(private val dao: IDollarDao) {
+    suspend fun insert(model: DollarModel) = dao.insert(model.toEntity())
+    suspend fun getLast(): DollarModel? = dao.getLast()?.toModel()
+    suspend fun getList(): List<DollarModel> = dao.getList().map { it.toModel() }
+    suspend fun clear() = dao.deleteAll()
 }

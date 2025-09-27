@@ -3,16 +3,18 @@ package com.calyrsoft.ucbp1.features.dollar.data.mapper
 import com.calyrsoft.ucbp1.features.dollar.data.database.entity.DollarEntity
 import com.calyrsoft.ucbp1.features.dollar.domain.model.DollarModel
 
-fun DollarEntity.toModel() : DollarModel {
-    return DollarModel(
-        dollarOfficial = dollarOfficial,
-        dollarParallel = dollarParallel
-    )
-}
+fun DollarModel.toEntity(): DollarEntity = DollarEntity(
+    official_buy = officialBuy,
+    official_sell = officialSell,
+    parallel_buy = parallelBuy,
+    parallel_sell = parallelSell,
+    timestamp = timestamp ?: System.currentTimeMillis()
+)
 
-fun DollarModel.toEntity() : DollarEntity {
-    return DollarEntity(
-        dollarOfficial = dollarOfficial,
-        dollarParallel = dollarParallel)
-}
-
+fun DollarEntity.toModel(): DollarModel = DollarModel(
+    officialBuy = official_buy,
+    officialSell = official_sell,
+    parallelBuy = parallel_buy,
+    parallelSell = parallel_sell,
+    timestamp = timestamp
+)

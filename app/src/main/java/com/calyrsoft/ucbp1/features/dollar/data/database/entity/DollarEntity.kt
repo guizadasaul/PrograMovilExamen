@@ -6,15 +6,10 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "dollars")
 data class DollarEntity(
-    @PrimaryKey(autoGenerate = true)
-    @ColumnInfo(name = "id")
-    var id: Int = 0,
-
-    @ColumnInfo(name = "dollar_official")
-    var dollarOfficial: String? = null,
-
-    @ColumnInfo(name = "dollar_parallel")
-    var dollarParallel: String? = null,
-
-    @ColumnInfo(name = "timestamp")
-    var timestamp: Long = 0)
+    @PrimaryKey(autoGenerate = true) val id: Long = 0L,
+    val official_buy: Double?,
+    val official_sell: Double?,
+    val parallel_buy: Double?,
+    val parallel_sell: Double?,
+    val timestamp: Long?
+)
