@@ -6,6 +6,10 @@
 *.iml
 local.properties
 
+/caches/
+*.jar
+*.zip
+
 # ======================
 # Build / Outputs
 # ======================
