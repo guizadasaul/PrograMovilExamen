@@ -46,32 +46,32 @@ fun ProfileScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 AsyncImage(
-                    model = st.profile.pathUrl,
-                    contentDescription = "Foto de perfil de ${st.profile.name}",
+                    model = st.profile.pathUrl.value,
+                    contentDescription = "Foto de perfil de ${st.profile.name.value}",
                     modifier = Modifier
                         .size(120.dp)
-                        .clip(CircleShape) // Opcional: imagen circular
+                        .clip(CircleShape)
                         .border(2.dp, Color.Gray, CircleShape),
                     contentScale = ContentScale.Crop
                 )
 
                 Text(
-                    text = st.profile.name,
+                    text = st.profile.name.value,
                     style = MaterialTheme.typography.titleMedium
                 )
 
                 Text(
-                    text = st.profile.email,
+                    text = st.profile.email.value,
                     style = MaterialTheme.typography.bodyMedium
                 )
 
                 Text(
-                    text = st.profile.cellphone,
+                    text = st.profile.cellphone.value,
                     style = MaterialTheme.typography.bodyMedium
                 )
 
                 Text(
-                    text = st.profile.summary,
+                    text = st.profile.summary.value,
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 8.dp),
                     textAlign = TextAlign.Center
@@ -79,6 +79,4 @@ fun ProfileScreen(
             }
         }
     }
-
-
 }
