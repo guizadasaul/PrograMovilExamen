@@ -1,46 +1,35 @@
-# ======================
 # Android Studio / Gradle
-# ======================
 .gradle/
 .idea/
 *.iml
 local.properties
 
-/caches/
-*.jar
-*.zip
-
-# ======================
-# Build / Outputs
-# ======================
+# Build / outputs
 /build/
-/*/build/
+*/build/
 app/build/
 captures/
 output.json
 
-# ======================
-# Archivos de claves y firmas
-# ======================
+# Caches locales (tus carpetas grandes)
+caches/
+daemon/
+kotlin-profile/
+
+# Firmas / claves
 *.keystore
 *.jks
-signing.properties
+signing*.properties
+signing*.gradle
 
-# ======================
-# APK / AAB generados
-# ======================
+# Artefactos generados
 *.apk
+*.aab
 *.aar
 *.ap_
-*.aab
+*.dex
 
-# ======================
-# Logs
-# ======================
+# Logs y SO
 *.log
-
-# ======================
-# Sistema operativo
-# ======================
 .DS_Store
 Thumbs.db
