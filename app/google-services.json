@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "462036044655",
+    "firebase_url": "https://ucbp1-3468e-default-rtdb.firebaseio.com",
+    "project_id": "ucbp1-3468e",
+    "storage_bucket": "ucbp1-3468e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:462036044655:android:2f02f58fb00def50d5769a",
+        "android_client_info": {
+          "package_name": "com.calyrsoft.ucbp1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnOvUPwqnr2D9pV0EujLTcpOH7ujw7oH4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

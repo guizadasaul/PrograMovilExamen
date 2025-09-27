@@ -1,18 +1,42 @@
+# ======================
+# Android Studio / Gradle
+# ======================
+.gradle/
+.idea/
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
 local.properties
-.idea/deviceManager.xml
-/app/google-services.json
-.idea/misc.xml
+
+# ======================
+# Build / Outputs
+# ======================
+/build/
+/*/build/
+app/build/
+captures/
+output.json
+
+# ======================
+# Archivos de claves y firmas
+# ======================
+*.keystore
+*.jks
+signing.properties
+
+# ======================
+# APK / AAB generados
+# ======================
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# ======================
+# Logs
+# ======================
+*.log
+
+# ======================
+# Sistema operativo
+# ======================
+.DS_Store
+Thumbs.db
